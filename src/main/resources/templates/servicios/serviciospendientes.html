@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/header :: header(title = 'Servicios')">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios</title>
+</head>
+
+<body>
+    <div id="wrapper">
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+            <!-- Main Content -->
+            <div id="content">
+                <div class="container-fluid p-4">
+                    <div
+                        class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                        <h1 class="h2">Listado de servicios</h1>
+                    </div>
+
+                    <a th:href="@{/servicios/nuevo}" class="btn btn-primary mb-3">Nuevo servicio</a>
+                    <a th:href="@{/servicios/historial}" class="btn btn-primary mb-3">Historial de servicios</a>
+
+                    <!-- Mensaje Flash -->
+                    <div th:if="${mensaje}"
+                        th:classappend="${tipoMensaje == 'success' ? 'alert alert-success' : 'alert alert-danger'}"
+                        class="alert alert-dismissible fade show" role="alert">
+                        <span th:text="${mensaje}"></span>
+                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+
+                    <!-- Tabla -->
+                    <div class="table-responsive">
+                        <table class="table table-striped" width="100%" cellspacing="0" id="dataTable">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nombre</th>
+                                    <th>Cliente</th>
+                                    <th>Descripción</th>
+                                    <th>Precio</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                    <th>Estado de Pago</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="servicio : ${servicios}">
+                                    <td th:text="${servicio.idServicio}">1</td>
+                                    <td th:text="${servicio.nombreServicio}">Cambio de aceite</td>
+                                    <td th:text="${servicio.idCliente.nombres + ' ' + servicio.idCliente.apellidos}">Cliente</td>
+                                    <td th:text="${servicio.descripcion}">Descripción</td>
+                                    <td th:text="${servicio.precioBase}">0.00</td>
+                                    <td th:text="${servicio.fechaServicio == null ? '—' : #temporals.format(servicio.fechaServicio, 'd ''de'' MMMM ''de'' yyyy, HH:mm')}"></td>
+                                    <td th:text="${servicio.estado}">Finalizado</td>
+                                    <td>
+                                        <span th:switch="${servicio.estadoPago}">
+                                            <span th:case="'Pagado'" class="badge bg-success"
+                                                th:text="${servicio.estadoPago}">Pagado</span>
+                                            <span th:case="'Parcial'" class="badge bg-warning"
+                                                th:text="${servicio.estadoPago}">Parcial</span>
+                                            <span th:case="*" class="badge bg-danger"
+                                                th:text="${servicio.estadoPago}">Pendiente</span>
+                                        </span>
+                                    </td>
+                                    <td class="text-center">
+                                        <a th:href="@{/servicios/editar/{id}(id=${servicio.idServicio})}">
+                                            <i class="fas fa-edit" style="color: #085691;"></i></a>
+
+                                        <a th:href="@{/servicios/eliminar/{id}(id=${servicio.idServicio})}"
+                                            onclick="return confirm('¿Estás seguro de que deseas eliminar este servicio?');">
+                                            <i class="fas fa-trash-alt" style="color: #085691;"></i></a>
+                                    </td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(servicios)}">
+                                    <td colspan="9" class="text-center">No hay servicios registrados.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/jsComponents :: jsScripts"></div>
+</body>
+
+</html>

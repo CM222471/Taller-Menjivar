@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="fragments/header :: header(title = 'Historial de Pagos del Servicio')">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Pagos</title>
+</head>
+
+<body>
+
+<div id="wrapper">
+
+    <div th:replace="fragments/sidebar :: sidebar"></div>
+
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+
+        <div id="content">
+
+            <div class="container-fluid p-4">
+
+                <!-- Título -->
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <h1 class="h2">
+                        Historial de Pagos  
+                        <span class="text-primary" th:if="${servicio != null}" 
+                              th:text="' - ' + ${servicio.nombreServicio}">
+                        </span>
+                    </h1>
+
+                    <a th:href="@{/cuentas/lista}" class="btn btn-secondary">
+                        <i class="bi bi-arrow-left"></i> Volver
+                    </a>
+                </div>
+
+                <!-- Tabla -->
+                <div class="table-responsive">
+                    <table class="table table-striped" id="dataTable" width="100%" cellspacing="0">
+
+                        <thead>
+                            <tr>
+                                <th>ID Pago</th>
+                                <th>Monto Pagado</th>
+                                <th>Fecha de Pago</th>
+                                <th>Método de Pago</th>
+                                <th>Registrado por</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr th:each="p : ${pagos}">
+                                <td th:text="${p.idPago}">1</td>
+                                <td th:text="${p.montoPagado}">00.00</td>
+                                <td th:text="${p.ultimaFechaPago}">2025-01-01</td>
+                                <td th:text="${p.metodoPago}">EFECTIVO</td>
+
+                                <!-- Usuario que registró el pago -->
+                                <td th:text="${p.idUsuario.nombres}">Empleado</td>
+                            </tr>
+
+                            <!-- Si no hay pagos -->
+                            <tr th:if="${#lists.isEmpty(pagos)}">
+                                <td colspan="5" class="text-center text-muted">
+                                    No hay pagos registrados para este servicio.
+                                </td>
+                            </tr>
+                        </tbody>
+
+                    </table>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<div th:replace="fragments/jsComponents :: jsScripts"></div>
+
+</body>
+</html>

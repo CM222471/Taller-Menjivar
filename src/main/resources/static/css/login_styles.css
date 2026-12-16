@@ -1,0 +1,364 @@
+/* login.css - Estilos para el login moderno */
+
+:root {
+    /* Colores principales del taller */
+    --primary-bg: #0d0d0d;           /* Fondo oscuro estilo metálico */
+    --primary-bg-light: #1a1a1a;     /* Variación más clara para secciones */
+    --accent-color: #e30613;         /* Rojo principal del logo */
+    --accent-hover: #b3000f;         /* Rojo más oscuro para hover */
+    
+    /* Colores de texto */
+    --text-light: #f2f2f2;           /* Texto claro sobre fondo oscuro */
+    --text-muted: #aaaaaa;           /* Texto secundario o desactivado */
+    
+    /* Sombras y efectos */
+    --shadow-soft: rgba(0, 0, 0, 0.3);
+    --shadow-medium: rgba(0, 0, 0, 0.5);
+    --shadow-strong: rgba(227, 6, 19, 0.4); /* Brillo rojo en botones o detalles */
+    
+    /* Estilo general */
+    --transition: all 0.3s ease;
+    --border-radius: 12px;
+}
+
+
+/* Body específico para login */
+body.login-page {
+    background: #f8f9fa !important;
+    min-height: 100vh !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif !important;
+    margin: 0 !important;
+    padding: 20px !important;
+}
+
+/* Container principal */
+.login-container {
+    background: white !important;
+    border-radius: var(--border-radius) !important;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2) !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    max-width: 900px !important;
+    position: relative !important;
+}
+
+.login-container::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 4px !important;
+    background: linear-gradient(90deg, var(--accent-color), var(--accent-hover), var(--primary-bg)) !important;
+}
+
+/* Sección de imagen */
+.login-container .image-section {
+    background: #f8f9fa !important;
+    position: relative !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 500px !important;
+}
+
+.login-container .image-section::before {
+    display: none !important;
+}
+
+.login-container .image-section img {
+    max-width: 80% !important;
+    height: auto !important;
+    border-radius: 12px !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3) !important;
+    position: relative !important;
+    z-index: 2 !important;
+    transition: var(--transition) !important;
+}
+
+.login-container .image-section img:hover {
+    transform: scale(1.05) !important;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* Sección del formulario */
+.login-container .form-section {
+    padding: 60px 50px !important;
+    background: white !important;
+    position: relative !important;
+}
+
+/* Header de bienvenida */
+.login-container .welcome-header {
+    text-align: center !important;
+    margin-bottom: 40px !important;
+}
+
+.login-container .welcome-header h1 {
+    color: var(--primary-bg) !important;
+    font-size: 2.5rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 15px !important;
+    position: relative !important;
+}
+
+.login-container .welcome-header h1 i {
+    color: var(--accent-color) !important;
+    margin-right: 15px !important;
+    animation: slideIn 1s ease !important;
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(-50px);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.login-container .welcome-subtitle {
+    color: var(--text-muted) !important;
+    font-size: 1.1rem !important;
+    margin-top: 10px !important;
+    font-weight: 400 !important;
+}
+
+/* Grupos de formulario */
+.login-container .form-group {
+    margin-bottom: 25px !important;
+    position: relative !important;
+}
+
+/* Input groups */
+.login-container .input-group {
+    border-radius: 12px !important;
+    box-shadow: 0 4px 15px var(--shadow-soft) !important;
+    transition: var(--transition) !important;
+    display: flex !important;
+}
+
+.login-container .input-group:focus-within {
+    box-shadow: 0 8px 25px var(--shadow-strong) !important;
+    transform: translateY(-2px) !important;
+}
+
+.login-container .input-group-prepend {
+    display: flex !important;
+}
+
+.login-container .input-group-text {
+    background: linear-gradient(45deg, var(--primary-bg), var(--primary-bg-light)) !important;
+    color: var(--text-light) !important;
+    border: none !important;
+    border-top-left-radius: 12px !important;
+    border-bottom-left-radius: 12px !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    font-size: 18px !important;
+    transition: var(--transition) !important;
+}
+
+.login-container .form-control {
+    border: none !important;
+    padding: 15px 20px !important;
+    font-size: 16px !important;
+    background: #f8f9fa !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-top-right-radius: 12px !important;
+    border-bottom-right-radius: 12px !important;
+    transition: var(--transition) !important;
+    flex: 1 !important;
+}
+
+.login-container .form-control:focus {
+    box-shadow: none !important;
+    background: white !important;
+    outline: none !important;
+}
+
+/* Botón de login */
+.login-container .btn-login {
+    background: linear-gradient(45deg, var(--accent-color), var(--accent-hover)) !important;
+    border: none !important;
+    color: white !important;
+    padding: 15px 30px !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    border-radius: 12px !important;
+    width: 100% !important;
+    transition: var(--transition) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+
+.login-container .btn-login::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: -100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent) !important;
+    transition: left 0.5s !important;
+}
+
+.login-container .btn-login:hover::before {
+    left: 100% !important;
+}
+
+.login-container .btn-login:hover {
+    transform: translateY(-3px) !important;
+    box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4) !important;
+    background: linear-gradient(45deg, var(--accent-hover), var(--primary-bg)) !important;
+}
+
+.login-container .btn-login:active {
+    transform: translateY(-1px) !important;
+}
+
+/* Divisor */
+.login-container .divider {
+    margin: 30px 0 !important;
+    position: relative !important;
+    text-align: center !important;
+}
+
+.login-container .divider::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, var(--text-muted), transparent) !important;
+}
+
+/* Alertas */
+.login-container .alert {
+    border-radius: 12px !important;
+    border: none !important;
+    padding: 15px 20px !important;
+    margin-top: 20px !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+.login-container .alert-warning {
+    background: linear-gradient(45deg, #f39c12, #e67e22) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3) !important;
+}
+
+.login-container .alert-success {
+    background: linear-gradient(45deg, #27ae60, #2ecc71) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(39, 174, 96, 0.3) !important;
+}
+
+.login-container .alert-danger {
+    background: linear-gradient(45deg, #e74c3c, #c0392b) !important;
+    color: white !important;
+    box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3) !important;
+}
+
+/* Iconos flotantes */
+.login-container .floating-icon {
+    position: absolute !important;
+    color: var(--accent-color) !important;
+    opacity: 0.1 !important;
+    font-size: 3rem !important;
+    animation: floating 6s ease-in-out infinite !important;
+}
+
+.login-container .floating-icon:nth-child(1) {
+    top: 10% !important;
+    left: 10% !important;
+    animation-delay: 0s !important;
+}
+
+.login-container .floating-icon:nth-child(2) {
+    top: 20% !important;
+    right: 10% !important;
+    animation-delay: 2s !important;
+}
+
+.login-container .floating-icon:nth-child(3) {
+    bottom: 20% !important;
+    left: 15% !important;
+    animation-delay: 4s !important;
+}
+
+.login-container .floating-icon:nth-child(4) {
+    bottom: 10% !important;
+    right: 15% !important;
+    animation-delay: 1s !important;
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Efecto ripple */
+.ripple {
+    position: absolute !important;
+    border-radius: 50% !important;
+    background: rgba(255, 255, 255, 0.5) !important;
+    pointer-events: none !important;
+    transform: scale(0) !important;
+    animation: ripple-animation 0.6s linear !important;
+    width: 20px !important;
+    height: 20px !important;
+}
+
+@keyframes ripple-animation {
+    to {
+        transform: scale(4);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 991.98px) {
+    .login-container .image-section {
+        min-height: 300px !important;
+    }
+
+    .login-container .form-section {
+        padding: 40px 30px !important;
+    }
+
+    .login-container .welcome-header h1 {
+        font-size: 2rem !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    body.login-page {
+        padding: 10px !important;
+    }
+
+    .login-container .form-section {
+        padding: 30px 20px !important;
+    }
+
+    .login-container .welcome-header h1 {
+        font-size: 1.8rem !important;
+    }
+}

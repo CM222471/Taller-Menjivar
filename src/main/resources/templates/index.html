@@ -1,0 +1,120 @@
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+
+<head th:replace="fragments/header :: header(title = 'Inicio')">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <div id="wrapper" class="d-flex">
+        <div th:replace="fragments/sidebar :: sidebar"></div>
+
+        <!-- Content Wrapper -->
+        <div id="content-wrapper" class="d-flex flex-column">
+            <!-- Main Content -->
+            <div id="content">
+                <div class="container-fluid p-4">
+                    <!-- Encabezado con Panel y Accesos Directos -->
+                    <div class="dashboard-header mb-4">
+                        <div class="panel-block rounded p-4 shadow-sm w-100">
+                            <div class="d-flex justify-content-between align-items-center w-100">
+                                <!-- Título del panel -->
+                                <div class="panel-title">
+                                    <h1 class="h3 mb-2">Panel de Administración - 
+                                        <span th:text="${usuario.nombres} + ' ' + ${usuario.apellidos}"></span>
+                                    </h1>
+                                    <p class="mb-0 opacity-75">Sistema de Gestión de Taller Mecánico</p>
+                                </div>
+
+                                <!-- Accesos Directos a la derecha -->
+                                <div class="quick-actions">
+                                    <div class="btn-group btn-group-sm">
+                                        <a href="/servicios/nuevo" class="btn btn-light text-primary">
+                                            <i class="fas fa-plus me-1"></i>Nuevo Servicio
+                                        </a>
+                                        <a href="/pagos/nuevo" class="btn btn-light text-danger">
+                                            <i class="fas fa-cash-register me-1"></i>Nuevo pago
+                                        </a>
+                                        <a href="/productos/nuevo" class="btn btn-light text-success">
+                                            <i class="fas fa-box me-1"></i>Nuevo Producto
+                                        </a>
+                                        <a href="/clientes/nuevo" class="btn btn-light text-info">
+                                            <i class="fas fa-user-plus me-1"></i>Nuevo Cliente
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ALERTAS -->
+                    <div class="row mb-4">
+                        <div id="alertasPagosPendientes" class="alert alerta-persistente mb-4" style="display: none;">
+                        </div>
+                        <div id="alertasInventarioBajo" class="alert alerta-persistente mb-4" style="display: none;">
+                        </div>
+                    </div>
+
+                    <div class="row mb-4">
+                        <div class="col-lg-6 mb-4">
+                            <div class="card chart-card shadow-sm h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Stock total de productos por categoría</h5>
+                                    <div class="chart-container">
+                                        <canvas id="graficoStockCategoria" height="150"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="card chart-card shadow-sm h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Movimientos mensuales</h5>
+                                    <div class="chart-container">
+                                        <canvas id="graficoMovimientos" height="150"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-lg-6 mb-4">
+                            <div class="card chart-card shadow-sm h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Productos más utilizados</h5>
+                                    <div class="chart-container">
+                                        <canvas id="graficoTopProductos" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 mb-4">
+                            <div class="card chart-card shadow-sm h-100">
+                                <div class="card-body">
+                                    <h5 class="card-title mb-3">Cuentas pendientes de clientes</h5>
+                                    <div class="chart-container">
+                                        <canvas id="graficoDistribucionSaldos" height="200"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div th:replace="fragments/userModal :: userModal"></div>
+    <div th:replace="fragments/jsComponents :: jsScripts"></div>
+
+    <script th:src="@{/js/graphStockCategoria.js}"></script>
+    <script th:src="@{/js/graphMovimientosMensuales.js}"></script>
+    <script th:src="@{/js/graphTopProductos.js}"></script>
+    <script th:src="@{/js/graphCuentasPendientesClientes.js}"></script>
+    <script th:src="@{/js/alertPagosPendientes.js}"></script>
+</body>
+
+</html>
